@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERS Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Egyptian Rat Screw</p>
+        <h1>ERS Online</h1>
+        <p class="subtitle">
+          A clean browser version of Egyptian Rat Screw. Play against the computer, slap sevens and sandwiches,
+          and handle face-card challenges.
+        </p>
+      </div>
+
+      <div class="top-actions">
+        <button id="newGameBtn" class="secondary">New Game</button>
+        <button id="playPauseBtn">Play</button>
+      </div>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-card cpu">
+        <span>Computer</span>
+        <strong id="cpuCount">26</strong>
+        <small>cards</small>
+      </div>
+
+      <div class="score-card pile">
+        <span>Pile</span>
+        <strong id="pileCount">0</strong>
+        <small>cards</small>
+      </div>
+
+      <div class="score-card player">
+        <span>You</span>
+        <strong id="playerCount">26</strong>
+        <small>cards</small>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <section class="table">
+        <div id="turnBadge" class="turn-badge">Your turn</div>
+
+        <div class="pile-stack">
+          <img id="cardImage" class="card-image" alt="Current card" />
+        </div>
+
+        <p id="gameMessage" class="game-message">
+          Press Play to start.
+        </p>
+
+        <button id="slapBtn" class="slap-button">SLAP</button>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel">
+          <h2>Rules</h2>
+
+          <div class="rule">
+            <strong>Sevens</strong>
+            <span>Slap whenever a 7 appears.</span>
+          </div>
+
+          <div class="rule">
+            <strong>Sandwiches</strong>
+            <span>Slap when the newest card matches the card two below it.</span>
+          </div>
+
+          <div class="rule">
+            <strong>Face cards</strong>
+            <span>
+              J = 1 chance, Q = 2 chances, K = 3 chances, A = 4 chances.
+              If the other player does not draw another face card, the face-card player takes the pile.
+            </span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Stats</h2>
+
+          <div class="stat-row">
+            <span>Time played</span>
+            <strong id="timePlayed">0m</strong>
+          </div>
+
+          <div class="stat-row">
+            <span>Correct slaps</span>
+            <strong id="correctSlaps">0</strong>
+          </div>
+
+          <div class="stat-row">
+            <span>False slaps</span>
+            <strong id="falseSlaps">0</strong>
+          </div>
+
+          <div class="stat-row">
+            <span>Average reaction</span>
+            <strong id="averageReaction">—</strong>
+          </div>
+
+          <div class="stat-row">
+            <span>Best reaction</span>
+            <strong id="bestReaction">—</strong>
+          </div>
+
+          <button id="resetStatsBtn" class="danger full">Reset Stats</button>
+        </section>
+
+        <section class="panel">
+          <h2>Recent pile</h2>
+          <div id="recentPile" class="recent-pile"></div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
